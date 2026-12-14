@@ -1,0 +1,242 @@
+\documentclass[aps,prb,reprint,amsmath,amssymb,nofootinbib]{revtex4-2}
+\usepackage{graphicx,booktabs}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\title{Emergent price formation and predictive information in a random limit order book}
+\author{PANG KA CHUN}
+\email{rickypang0219@gmail.com}
+\noaffiliation
+\date{December 13, 2026 \quad $\cdot$ \quad Preprint v3}
+\begin{abstract}
+Can a book of outstanding orders predict the response to an order whose direction, price, and size are independent of the past? We derive the exact probabilities of an upward, downward, or zero midprice change after one submission on a bounded price grid. Only the best prices and two depletion probabilities are needed. In 48 paired simulations of 20\,000 submissions per size law, replacing two-lot orders by equiprobable one- and three-lot orders increases the fraction of submissions that trade by 2.13 percentage points while reducing the fraction that move the midprice by 10.12 points on held-out paths. The effect of changing only the next order size can reverse with the book on which it acts. Reversing time priority changes individual fills but leaves every price path invariant. A separate control reproduces much of the long-horizon directional association with an independent future price. These results isolate the contribution of stored liquidity and the price grid to apparent predictability.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+\subsection{Why study a market without informed traders?}
+
+Suppose the bid queue is twice as deep as the ask queue and the next price change is more likely to be upward. One explanation is that buyers anticipate favorable news. Another is that a randomly arriving order can exhaust the smaller queue more easily. The two mechanisms can produce the same directional association. Before attributing a signal to trader information, we need a benchmark for the predictability that matching and storage alone can produce.
+
+A second puzzle concerns order size. Suppose an exchange receives the same expected number of lots per submission, but the lots arrive in different bundles. Would prices move more often? A larger order can sweep several prices, yet the same change in the size distribution also changes what remains in the book after thousands of submissions. A snapshot experiment measures the immediate response. A market allowed to evolve under the new distribution measures both effects. Either experiment alone can obscure why the response changes.
+
+\subsection{In what sense does price formation emerge?}
+
+We use emergence in a statistical sense. The microscopic rules specify how an order enters a queue and which resting lots it removes. The model supplies a tick grid, a center through the distribution of submitted limits, and a definition of the midpoint. It supplies no equation of motion for that midpoint. The objects to explain are the distribution of the best quotes, the spread, and the probabilities with which the midpoint responds to a new order.
+
+The mechanism is selective survival. A high bid has a better chance of trading immediately than a low bid. If it rests at the front of the market, it is also exposed to a larger set of incoming sell prices. A lower bid can remain sheltered behind it. Each execution changes which volume is exposed next. Repetition turns independent arrivals into a structured distribution of outstanding orders. Figure~\ref{prices} shows the resulting concentration of quotes under uniform input. The location of the grid center is imposed. The shape of the two quote distributions and their separation are collective outcomes.
+
+This distinction motivates a question from statistical physics. Which details of a microscopic state can we discard while preserving the law of a macroscopic observable? We consider three descriptions of the same market. The first retains every queue position, the second retains volume at each price, and the third retains only the best prices and their relative depth. The first reduction preserves the entire price path under our rules. The second can discard information even about the very next move. We derive a smaller sufficient description for this particular observable.
+
+\subsection{Background and related models}
+
+Smith and coauthors \cite{smith} studied a continuous double auction with random order flow, separate market and limit orders, and cancellations. Their statistical approach relates collective quantities such as spread and price diffusion to microscopic rates and order size. Here all submissions have limits. Whether a trade occurs depends on the relation between that limit and the book, so the trade rate itself is an outcome.
+
+The closest benchmark is the Stigler--Luckock model \cite{swart}. Crossing orders match and the rest wait. For symmetric continuous uniform prices on $(0,1)$ and unit sizes, Kelly and Yudovina \cite{kelly} obtain limiting best-price distributions supported between approximately 0.218 and 0.782. Appendix~\ref{app:benchmark} derives these endpoints from their balance equation. This is an important precedent for emergent quote selection. Its continuous prices almost surely avoid ties, whereas our discrete grid makes time priority directly testable.
+
+Cont, Stoikov, and Talreja \cite{cont} compute conditional probabilities of price and execution events in a stochastic queueing model. Gould and Bonart \cite{gould} study queue imbalance as a predictor of the next midprice movement in market data. Our clock counts every submission, including those that leave the midpoint unchanged. This retains information about whether a move occurs, which a sample restricted to moves discards.
+
+Random quantities have also been studied. Muni Toke \cite{toke} analyzes how limit order sizes affect average depth in a one-sided queueing model. Huang, Lehalle, and Rosenbaum \cite{huang} allow event intensities to depend on the book in their queue-reactive model. We hold the submission law independent of the state and vary the size distribution at fixed mean. This isolates how the stored state changes the response even when arrivals do not react to it.
+
+\subsection{Contribution and scope}
+
+We ask which part of the price response comes from the next order and which part comes from the market that previous orders have built. Our main comparison crosses two histories with two laws for the next size. The effect of randomizing just that size changes sign across histories. We identify the two queue depths responsible and quantify their separate contributions. This comparison goes beyond observing that random orders produce structured quotes.
+
+We also measure the directional information lost by compressing absolute depths into a ratio and test a long-horizon association by replacing the future price with an independent endpoint. These results concern a finite stochastic system. They establish neither a critical point nor a universal scaling law. With no external value process, the experiment addresses the formation of quotes and trades and leaves fundamental price discovery outside its scope.
+
+\section{Model and exact results}
+\subsection{A random input and a deterministic transition}
+
+At event $n+1$ draw $X=(S,P,Q)$ independently of the entire history. The side $S$ is $+1$ for a buy and $-1$ for a sell with equal probability. The limit $P$ is uniform on the integers $1,\ldots,K$. The three marks are independent. We compare two laws with $\E Q=2$,
+\begin{align}
+ F &: \quad Q=2, \nonumber\\
+ R &: \quad \Pr(Q=1)=\Pr(Q=3)=1/2 .
+ \label{laws}
+\end{align}
+The book $B_n$ stores the ordered queues of unfilled lots. A buy takes the lowest available ask up to its limit, paying each resting price. A sell takes the highest eligible bid. At each price the earliest order executes first (FIFO). A partial fill retains its position. Any incoming surplus joins the queue at its limit. No orders expire or cancel. There is no separate market-order stream.
+
+The transition $B_{n+1}=T(B_n,X)$ is deterministic given both arguments. Thus $H(B_{n+1}\mid B_n,X)=0$, whereas conditioning on $B_n$ alone leaves the uncertainty in $X$. The book is a Markov state. Its midpoint generally lacks enough information to specify its own transition probabilities.
+
+\subsection{Two ways to move a quote}
+
+Write $b<a$ for the best prices, $D_b,D_a$ for their depths, $M=(b+a)/2$, $j=a-b-1$ for the number of interior ticks, and $G(d)=\Pr(Q\ge d)$. A buy trades if $P\ge a$, and a sell trades if $P\le b$. Consequently
+\begin{equation}
+ \Pr(\text{trade}\mid B_n)=\frac{K+1-a+b}{2K}.
+ \label{trade}
+\end{equation}
+For one-step price analysis we require more than three lots in total on \emph{each} side before submission. This common filter guarantees that both quotes survive as defined quantities under either size law. It uses no future information.
+
+Let $Y=\sgn(M_{n+1}-M_n)$. An interior buy improves the bid without trading. A crossing buy moves the midpoint exactly when it consumes the entire best ask. These disjoint events and their sell counterparts give
+\begin{align}
+ p_+ &= \frac{j+(K-a+1)G(D_a)}{2K}, \nonumber\\
+ p_- &= \frac{j+bG(D_b)}{2K}, \qquad p_0=1-p_+-p_- .
+ \label{kernel}
+\end{align}
+Here $p_y=\Pr(Y=y\mid B_n)$. A crossing order may consume multiple levels or leave a new quote at its own limit. Neither changes the sign in Eq.~(\ref{kernel}). The jump magnitude does depend on deeper levels.
+
+For law $R$, $G(d)$ equals $1$, $1/2$, and $0$ for depths $1$, $2$--$3$, and $4$ or more, respectively. Given the quotes, the pair of tail probabilities is sufficient for $Y$. A depth of 400 and a depth of four produce the same one-step directional law at that side.
+
+\subsection{What time priority can change}
+
+Fix the initial depth by price and the entire sequence of submissions. At a visited level with $v$ resting lots and $r$ incoming lots remaining, any rule allowing partial fills and exhausting compatible volume removes $\min(v,r)$. Both the depth left behind and the volume passed to the next price are independent of the identities served. Induction over prices and then events gives identical aggregate depth paths, including identical residual postings. The result covers FIFO and last-in-first-out (LIFO) at equal prices. It requires common future orders and no identity-dependent removals.
+
+For example, suppose orders A and B each supply two lots at the same price, A first. An incoming two-lot order consumes A under FIFO and B under LIFO. A subsequent instruction to cancel A would remove zero lots under FIFO and two under LIFO. Such an instruction breaks the argument and suggests a direct test of how priority can reach prices.
+
+\subsection{A four-tick calculation}
+
+Use ticks 99 through 102, with four lots resting at each outer tick on its natural side. The best bid is 100 and the best ask 101. Choose the best depths $(4,2)$ or $(2,4)$ with equal probability and denote the choice by $Z$. Under $R$, the first state permits a rise only on a buy of three at 101 or 102. The two midprice increments are $1$ and $1/2$ tick, each with probability $1/16$. The mean is $3/32$ tick. Reflection negates it. The unconditional mean vanishes even though the two conditional means differ.
+
+A move reveals $Z$ and a flat outcome reveals nothing. With logarithms to base two,
+\begin{equation}
+ I(Z;X)=0,\qquad I(Z;Y)=1-\tfrac78=\tfrac18\ \text{bit}.
+ \label{mirror}
+\end{equation}
+This number refers to the constructed mixture. Conditioning on a move would give one bit per selected event.
+
+Now choose $(4,2)$ or $(8,4)$ with equal probability. Both have imbalance $r=(D_b-D_a)/(D_b+D_a)=1/3$, yet their rise probabilities are $1/8$ and zero. With total depth $D=D_b+D_a$ and binary entropy $H_2$,
+\begin{equation}
+ I(D;Y\mid b,a,r)=H_2(1/16)-\tfrac12 H_2(1/8)
+ \simeq 0.0655\ \text{bit}.
+ \label{example}
+\end{equation}
+All 16 inputs per state were enumerated. A further 48 configurations on six ticks, each with 24 inputs, checked both signs in Eq.~(\ref{kernel}) including spread improvements.
+
+\section{Paired numerical experiment}
+
+We start from an empty book with $K=101$. Each of 48 independent seeds generates 20\,000 submissions. Each pair shares all side and limit draws. We draw the random size bit in both runs and discard it in $F$. We use seeds $20261213+i$ for $i=0,\ldots,47$, assigning the first 16 paths to training and the remaining 32 to testing. We keep the initial transient. Of 640\,000 test submissions per law, 639\,234 in $F$ and 639\,116 in $R$ pass the pre-event filter. We average rates within paths and then across paths. Reported margins are approximate 95\% Student intervals using independent paths or paired path differences, conditional on the fitted training table. Overlapping events are never counted as independent replicates.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{output/figures/prices.pdf}
+\caption{Uniform submitted limits (dashed) and the empirical best bid and ask before the 639\,116 eligible test events under $R$. Each solid curve sums to one before conversion to percent. Extremal selection and depletion concentrate the quotes in an interior region.}
+\label{prices}
+\end{figure}
+
+Every submission was replayed under both priority rules. We compared the best prices, their depths, and the volume traded at each price after every event. All 1\,920\,000 comparisons agreed. At least one maker allocation differed on 82\,575 submissions under $F$ and 97\,033 under $R$. These counts include all seeds and count submissions, irrespective of the number of fills.
+
+\subsection{More trading with fewer price moves}
+
+\begin{table}[t]
+\caption{One-step probabilities in percent on eligible test events. The first two rows use realized outcomes. The remaining rows average the exact probabilities on the same states. The last row switches only the next size law.}
+\label{rates}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Book generated under & $F$ & $R$\\
+\hline
+Immediate trade & 39.27 & 41.41\\
+Midprice change & 54.27 & 44.15\\
+\hline
+Inside-spread placement & 21.33 & 17.09\\
+Best-level depletion & 32.96 & 26.98\\
+Total change under own law & 54.29 & 44.07\\
+Total change under switched law & 37.81 & 42.72\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+Figure~\ref{prices} shows the gap between the input distribution and the observed prices. Switching from $F$ to $R$ raises immediate trading by $2.13\pm0.04$ percentage points and lowers the observed move rate by $10.12\pm0.14$ points. Narrower spreads leave fewer opportunities to improve a quote and more ways to cross it. A trade can leave volume at the best price. Table~\ref{rates} attributes 4.24 points of the predicted decline in moves to fewer interior placements and 5.98 points to less frequent depletion. Observed minus predicted move probabilities were $-0.026\pm0.109$ and $0.074\pm0.130$ percentage points for $F$ and $R$.
+
+To isolate the role of history, evaluate Eq.~(\ref{kernel}) twice on every eligible book. On books grown under $F$, changing the next draw from $F$ to $R$ reduces the move probability from 54.29\% to 37.81\%. On books grown under $R$, the same intervention raises it from 42.72\% to 44.07\%.
+
+Only two queue sizes can cause this reversal. Define $u(d)=\mathbf{1}_{d=3}-\mathbf{1}_{d=2}$. For a given book, the change in move probability from switching the next draw to $R$ is
+\begin{equation}
+ \delta(B)=\frac{(K-a+1)u(D_a)+b\,u(D_b)}{4K}.
+ \label{switch}
+\end{equation}
+Indeed $G_R(d)-G_F(d)=u(d)/2$. At depth two a random draw clears the queue half as often as a fixed draw. At depth three only the random draw can clear it. Starting empty under $F$, all depths are even, so $\delta(B)\le0$ on every such book. Under $R$, three-lot depths are reachable and their weighted contribution slightly dominates. The positive average in this case is a numerical result for these paths. A change in the size law alters both the arriving shock and the states that receive future shocks.
+
+\subsection{Information lost by keeping only imbalance}
+
+Let $C=(b,a,r)$ and $p_i$ be the three probabilities in Eq.~(\ref{kernel}) at eligible test event $i$. For each distinct $C$ average $p_i$ over its occurrences to obtain $\bar p_C$. Under the empirical distribution of visited states and a fresh independent order, the conditional information is exactly
+\begin{equation}
+ \widehat I_{\rm emp}=\frac1N\sum_i [H(\bar p_{C_i})-H(p_i)] .
+ \label{info}
+\end{equation}
+Here $N$ counts eligible events, giving each state occurrence equal weight. We integrate out the next order analytically. A group seen only once contributes zero, so sparse groups can hide variation. For the first 4, 8, 16, and 32 test paths, Eq.~(\ref{info}) gives 0.00969, 0.01119, 0.01222, and 0.01305 bit under $R$. The corresponding values under $F$ are 0.00314, 0.00340, 0.00341, and 0.00381. The sample-size dependence cautions against interpreting the last value as a limiting constant.
+
+\begin{table}[t]
+\caption{Directional uncertainty and realized log loss in bits per eligible submission. The upper block integrates over fresh orders on the pooled test states. The lower block scores realized outcomes on independent test paths.}
+\label{entropy}
+\begin{ruledtabular}
+\begin{tabular}{lrr}
+Conditioning or forecast & $F$ & $R$\\
+\hline
+Best prices alone & 1.49197 & 1.38852\\
+Best prices and imbalance & 1.46363 & 1.36209\\
+Best prices and both depths & 1.45982 & 1.34904\\
+\hline
+Fitted prices and imbalance & 1.47144 & 1.37554\\
+Exact one-step law & 1.46018 & 1.35065\\
+Loss reduction & 0.01125 & 0.02489\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+For a separate prediction test we estimate a table on training paths only. For each $C$ we average the training kernels with one extra observation given by Eq.~(\ref{kernel}) with both tails set to $1/2$. This defines a positive forecast even in unseen cells, which account for 7.96\% and 14.10\% of test events on average. We score the realized class by $-\log_2 p_Y$. Using the exact law reduces loss by $0.01125\pm0.00049$ bit in $F$ and $0.02489\pm0.00057$ in $R$. The paired difference is $0.01364\pm0.00076$ bit. The gain includes estimation error of the fitted table. This explains why Table~\ref{entropy} reports two distinct measures of the value of depth.
+
+\section{Time scales and a control for the price grid}
+
+The full book has no stationary probability law here. Let $L_n$ be the sum of resting buy lots minus resting sell lots. Each fill removes equal volumes from the two sides, so
+\begin{equation}
+ L_n=L_0+\sum_{i=1}^n S_i Q_i,\qquad
+ \operatorname{Var}(L_n\mid B_0)=n\E[Q^2].
+ \label{inventory}
+\end{equation}
+This projection is a nondegenerate symmetric random walk on an unbounded lattice. Its variance grows as $4n$ or $5n$. In contrast, $(M_{n+h}-M_n)^2\le (K-1)^2$ whenever both midpoints exist. A fixed grid precludes a positive asymptotic diffusion rate. Across all paths under $R$, mean best depth per side rose from 2.88 to 5.56 lots between the first and last 5000-event blocks while the mean spread changed from 18.24 to 18.27 ticks. Stable-looking spreads can coexist with evolving queues.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{output/figures/alignment.pdf}
+\caption{Directional alignment under $R$ with the actual future midpoint (circles) and an independent path's endpoint (dashed). Both differences start at the original midpoint. The long-horizon level survives replacement of the future path.}
+\label{control}
+\end{figure}
+
+As an exploratory diagnostic, define
+\begin{equation}
+ A_h=\E[\sgn(D_b-D_a)\,\sgn(M_{n+h}-M_n)] .
+ \label{alignment}
+\end{equation}
+Ties contribute zero. We pair adjacent test paths and swap only their future endpoints at the same event index. Both scores require the original starting quote and both endpoints, using $20\,000-h$ candidate starts per path. Mean coverage exceeds 99.8\% at every plotted horizon. The contrast uses 16 independent pair averages.
+
+For $R$ at $h=1024$, the observed score is 0.18257 and the swapped score is 0.18290. Their difference is $-0.00033\pm0.00371$ (Fig.~\ref{control}). An independent endpoint still compares against the current price. If depth asymmetry is associated with that price's location on the grid, the comparison can preserve directional association even after temporal dependence is broken. At $h=1$ the difference is $-0.08384\pm0.00518$. Swapping also changes the chance of a tie and the jump distribution. This diagnostic cannot measure a memory lifetime or replace conditional mutual information.
+
+\section{Discussion}
+\subsection{How history reverses the price response}
+
+Equation~(\ref{switch}) gives a direct link between a distribution of microscopic queue depths and a collective response. For each size law used to grow the book, define
+\begin{equation}
+ W_d=\left\langle
+ \frac{(K-a+1)\mathbf 1\{D_a=d\}+b\mathbf 1\{D_b=d\}}{4K}
+ \right\rangle .
+\end{equation}
+The brackets average eligible events within each test path and then average paths. The factors count the limits that can reach each quote. A queue rarely reached by incoming orders receives less weight. The mean effect of switching the next order from $F$ to $R$ is exactly $W_3-W_2$.
+
+On books grown under $F$, the two-lot contribution is $-16.48$ percentage points and the three-lot contribution is zero by parity. On books grown under $R$, the two contributions are $-4.21$ and $+5.56$ points. The latter dominates in all 32 test paths, giving a mean increase of 1.35 points. This sign is contingent on the sampled depth distribution. The identity for the contrast holds for every eligible book.
+
+The distinction matters for interpretation. Comparing two evolving markets gives a lower move rate under $R$. A researcher who observes only that comparison might infer that a random size generally makes the next price move less likely. The same intervention on the books built under $R$ gives the opposite answer. The past distribution of order sizes changes the market's sensitivity to the next order.
+
+\subsection{Limits and extensions}
+
+The observable that matters for one-step direction is the probability of reaching each queue's depletion threshold. Random input can therefore give a predictable response without any information about the next order itself. This mechanism concerns price formation in a synthetic market. There is no fundamental value, strategic behavior, cost model, or evidence of realizable trading profits.
+
+The most direct extension is to draw one, two, and three lots with probabilities $(t/2,1-t,t/2)$ for $0\le t\le1$. For a fixed book the change relative to $F$ is exactly $t\,\delta(B)$. The path average need not vary linearly because the distribution of visited books also depends on $t$. Estimating both curves would separate the immediate effect of order size from its cumulative effect on depth.
+
+Two further experiments address the assumptions behind the other results. Repeating the endpoint control with limits drawn relative to a moving reference price would test the role of the fixed grid. Attaching cancellations to order identities would make the first divergence of FIFO and LIFO price paths measurable.
+
+\section*{Reproducibility}
+The accompanying source includes the matching engine, deterministic seeds, enumeration tests, analysis, and vector figures. The reported estimates use synthetic data only. All simulations use event time and no burn-in.
+
+Appendices~\ref{app:book} and \ref{app:direction} derive the matching and price laws. Appendix~\ref{app:toy} works through the four-tick examples. Appendices~\ref{app:switch} and \ref{app:bits} reconstruct Tables~\ref{rates} and \ref{entropy}. Appendices~\ref{app:walk} and \ref{app:control} address time scales and uncertainty. Appendix~\ref{app:benchmark} explains the continuous-price benchmark.
+
+\clearpage
+\appendix
+\input{derivations.tex}
+
+\begin{thebibliography}{7}
+\bibitem{smith} E. Smith, J. D. Farmer, L. Gillemot, and S. Krishnamurthy, Quant. Finance \textbf{3}, 481 (2003), arXiv:cond-mat/0210475.
+\bibitem{swart} J. M. Swart, Ann. Appl. Probab. \textbf{28}, 1491 (2018), arXiv:1605.01551.
+\bibitem{kelly} F. Kelly and E. Yudovina, Math. Oper. Res. \textbf{43}, 181 (2018), arXiv:1504.00579.
+\bibitem{cont} R. Cont, S. Stoikov, and R. Talreja, Oper. Res. \textbf{58}, 549 (2010), doi:10.1287/opre.1090.0780.
+\bibitem{gould} M. D. Gould and J. Bonart, Market Microstruct. Liquidity \textbf{2}, 1650006 (2016), arXiv:1512.03492.
+\bibitem{toke} I. Muni Toke, arXiv:1311.5661 (2013).
+\bibitem{huang} W. Huang, C.-A. Lehalle, and M. Rosenbaum, arXiv:1312.0563 (2013).
+\end{thebibliography}
+\end{document}

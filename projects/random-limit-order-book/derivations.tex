@@ -1,0 +1,348 @@
+\setlength{\tabcolsep}{5pt}
+\section{From a random order to a book transition}
+\label{app:book}
+
+\subsection{The source of randomness}
+
+Fix the history through submission $n$. The book $B=B_n$ contains the outstanding quantities in queue order. In this appendix the event index provides the identifier of the incoming order. Let $\pi(q)=\Pr(Q=q)$ be either mass function in Eq.~(\ref{laws}). Independence of the three marks and the past gives
+\begin{equation}
+ \Pr(X=(s,p,q)\mid B)=\frac{\pi(q)}{2K}.
+\end{equation}
+Under $R$ there are $4K$ equally probable marks. Under $F$ there are $2K$. For any set $\mathcal A$ of possible books, summing over all marks that reach it gives
+\begin{align}
+ &\Pr(B_{n+1}\in\mathcal A\mid B_n=B) \nonumber\\
+ &\quad=\frac{1}{2K}\sum_{s=\pm1}\sum_{p=1}^K\sum_q
+ \pi(q)\,\mathbf 1\{T(B,(s,p,q))\in\mathcal A\}.
+ \label{app:transition}
+\end{align}
+No earlier state appears on the right. The same construction computes the law of any observable by testing the resulting book. In particular, the price law can depend on the book even though the mark probabilities do not.
+
+\subsection{Partial fills and the projection onto depth}
+
+For an incoming buy at limit $p$, list the occupied ask prices $p_1<\cdots<p_m\le p$. Let $v_i$ denote the resting lots at $p_i$, $r_i$ the incoming lots left after that level, and $f_i$ the fill at that level. Set $r_0=q$. With $[x]_+=\max(x,0)$, the matching rule is
+\begin{align}
+ f_i&=\min(v_i,r_{i-1}), \nonumber\\
+ r_i&=r_{i-1}-f_i=[r_{i-1}-v_i]_+,\nonumber\\
+ v_i'&=v_i-f_i=[v_i-r_{i-1}]_+.
+ \label{app:fill}
+\end{align}
+Substituting the second line repeatedly gives
+\begin{align}
+ r_i&=\left[q-\sum_{\ell=1}^i v_\ell\right]_+,\nonumber\\
+ \sum_{i=1}^m f_i&=q-r_m=\min\left(q,\sum_{i=1}^m v_i\right).
+\end{align}
+The empty sum is zero. If $r_m>0$, the engine posts it as a bid at $p$. A sell uses the same recursion over bids in decreasing price order down to its limit. All fills take place at the respective resting prices.
+
+Let $\Pi B$ retain only total lots at each price on each side. For any two rules $\alpha,\beta$ that exhaust compatible volume and differ only in allocation at equal prices, Eq.~(\ref{app:fill}) implies
+\begin{align}
+ \Pi B=\Pi\widetilde B\quad\Longrightarrow\quad
+ \Pi T_\alpha(B,X)=\Pi T_\beta(\widetilde B,X).
+\end{align}
+Indeed the first level receives the same $q$ in both books. Equal fills there imply equal residuals at the second level. Repeating this step leaves the same residual to post. Starting with equal projected books, applying the implication after every common mark proves equality for the whole path. This argument also covers a partially filled maker. The identity that retains the residual may differ. An instruction targeting that identity cannot in general be evaluated from $\Pi B$.
+
+\section{Counting trades and midprice moves}
+\label{app:direction}
+
+\subsection{Partition of limit prices}
+
+Consider a two-sided book and set $c_a=K-a+1$ and $c_b=b$. The three disjoint price regions contain $c_b$, $j$, and $c_a$ ticks, respectively, with $c_b+j+c_a=K$. The following table gives the conditional probability of a midpoint move \emph{after} fixing the side and the region. The only remaining draw is the size.
+
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+Limit region & Count & Buy, rise & Sell, fall\\
+\midrule
+$P\le b$ & $c_b$ & $0$ & $G(D_b)$\\
+$b<P<a$ & $j$ & $1$ & $1$\\
+$P\ge a$ & $c_a$ & $G(D_a)$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A buy in the high region or a sell in the low region always executes at least one lot. These events are disjoint and together have probability
+\begin{equation}
+ \frac12\frac{c_a}{K}+\frac12\frac{c_b}{K}
+ =\frac{K-j}{2K},
+\end{equation}
+which is Eq.~(\ref{trade}). A limit equal to the opposite quote is included. This inclusion matters even for a one-tick spread.
+
+\subsection{Why depletion is the relevant threshold}
+
+For an interior buy, $b'=P$ and $a'=a$, giving $\Delta M=(P-b)/2>0$. For a crossing buy with $Q<D_a$, volume remains at $a$ and the incoming order is exhausted. Both prices are unchanged. If $Q\ge D_a$, the old ask is removed. By the pre-event volume filter another ask remains strictly above $a$. The original bid cannot fall, even if a residual buy becomes the new bid. Thus $\Delta M>0$. In particular equality $Q=D_a$ suffices. Reflection exchanges buys and sells and reverses signs.
+
+Weight each row by its count divided by $2K$ to obtain Eq.~(\ref{kernel}). The sum and difference give
+\begin{align}
+ m(B)&=\Pr(Y\ne0\mid B) \nonumber\\
+ &=\underbrace{\frac{j}{K}}_{\text{improvement}}
+   +\underbrace{\frac{c_aG(D_a)+c_bG(D_b)}{2K}}_{\text{depletion}},
+ \label{app:move}\\
+ \E[Y\mid B]&=\frac{c_aG(D_a)-c_bG(D_b)}{2K}.
+ \label{app:sign}
+\end{align}
+Inside-spread submissions contribute equally to both directions and disappear from Eq.~(\ref{app:sign}). The conditional mean sign need not equal the mean increment in ticks. The latter also weights the jump sizes.
+
+As a check, at $j=0$ the trade probability is $1/2$. If both depths exceed the largest incoming size, $m(B)=0$ despite that trade probability. For $j>0$ and the same large depths, only inside-spread placements move the midpoint, with probability $j/K$. More generally the depletion term is at most $(K-j)/(2K)$, so $0\le m(B)\le1$.
+
+\section{Two information calculations by hand}
+\label{app:toy}
+
+\subsection{A thin side known only to the observer}
+
+The four ticks 99 through 102 correspond to $1,\ldots,4$ after subtracting 98. The best prices in these coordinates are 2 and 3. Hence $j=0$ and $c_a=c_b=2$. In state A, $(D_b,D_a)=(4,2)$, so $G_R(4)=0$ and $G_R(2)=1/2$. Equation~(\ref{kernel}) gives
+\begin{equation}
+ p_+=\frac{2(1/2)}{2\cdot4}=\frac18,\qquad p_-=0.
+\end{equation}
+The table below uses the original tick labels. Each of the $2\cdot4\cdot2=16$ marks has mass $1/16$. The final row collects all marks that leave the quotes unchanged.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Mark in A & Count & $(b',a')$ & $\Delta M$\\
+\midrule
+Buy 3 at 101 & 1 & $(101,102)$ & $1$\\
+Buy 3 at 102 & 1 & $(100,102)$ & $1/2$\\
+Other marks & 14 & $(100,101)$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the first row the third lot rests at 101. In the second it trades at 102 against the outer four lots. The mean increment is $(1+1/2)/16=3/32$ tick. Reflection about 100.5 gives state B, with depths $(2,4)$ and mean $-3/32$ tick. The two states share the same initial midpoint and have different transition laws.
+
+Let $Z$ select A or B with equal probabilities. Multiplying each row of the conditional direction law by $1/2$ gives the joint law
+\begin{center}
+\begin{tabular}{lccc}
+\toprule
+ & $Y=-1$ & $Y=0$ & $Y=+1$\\
+\midrule
+$Z=\mathrm A$ & $0$ & $7/16$ & $1/16$\\
+$Z=\mathrm B$ & $1/16$ & $7/16$ & $0$\\
+\midrule
+Marginal & $1/16$ & $7/8$ & $1/16$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Bayes' rule gives $\Pr(\mathrm A\mid Y=0)=(7/16)/(7/8)=1/2$. A rise identifies A and a fall identifies B. Thus
+\begin{align}
+ H(Z)&=1,\nonumber\\
+ H(Z\mid Y)&=\tfrac1{16}(0)+\tfrac78(1)+\tfrac1{16}(0)=\tfrac78, \nonumber\\
+ I(Z;Y)&=H(Z)-H(Z\mid Y)=\tfrac18 .
+\end{align}
+In contrast, $\Pr(X=x\mid Z)=\Pr(X=x)$ for every mark, giving $I(Z;X)=0$ in Eq.~(\ref{mirror}). The dependence enters through the interaction of the order with resting volume.
+
+\subsection{Equal imbalance, different absolute depth}
+
+Keep A and replace B by a book with $(D_b,D_a)=(8,4)$. Now $b,a,r$ are constants, and total depth $D$ equals 6 or 12. A fall is impossible in both states. With $U=\mathbf 1\{Y=+1\}$, the conditional success probabilities are $1/8$ and zero. The marginal success probability is therefore $1/16$.
+
+Define $H_2(x)=-x\log_2 x-(1-x)\log_2(1-x)$ with $0\log_2 0=0$. Since $Y$ and $U$ determine each other here,
+\begin{align}
+ H(Y\mid b,a,r)&=H_2(1/16)\simeq0.337290,\nonumber\\
+ H(Y\mid b,a,r,D)&=\tfrac12 H_2(1/8)+\tfrac12 H_2(0)\nonumber\\
+ &\simeq0.271782.
+\end{align}
+Subtracting gives $0.065508$ bit in Eq.~(\ref{example}). The first mixture varies the thin side. The second holds the ratio fixed and varies only the scale of the two best queues.
+
+\section{Switching the size law on a fixed book}
+\label{app:switch}
+
+\subsection{The two depths that matter}
+
+For a positive integer $d$, summing the mass functions over $q\ge d$ gives
+\begin{align}
+ G_F(d)&=\mathbf 1\{d\le2\},\nonumber\\
+ G_R(d)&=\tfrac12\mathbf 1\{d\le1\}
+          +\tfrac12\mathbf 1\{d\le3\}.
+\end{align}
+At $d=1$ both tails equal one. At $d=2$ the difference $G_R-G_F$ is $-1/2$, at $d=3$ it is $+1/2$, and above three it is zero. Therefore $G_R-G_F=u/2$. The term $j/K$ in Eq.~(\ref{app:move}) is independent of size. Subtracting the remaining terms at a common book gives
+\begin{align}
+ m_R(B)-m_F(B)
+ &=\frac{c_a\,u(D_a)+c_b\,u(D_b)}{4K}
+ =\delta(B).
+\end{align}
+This proves Eq.~(\ref{switch}). An empty book starts with even depth everywhere. Under $F$ the incoming quantity is even, and the minimum and the difference of two even quantities are even. Equation~(\ref{app:fill}) preserves parity at every visited level. A three-lot level is then impossible, so $\delta(B)\le0$ on every eligible $F$ book.
+
+\subsection{Separating a new draw from past draws}
+
+Let $m_{ij}$ average the probability $m_j(B)$ over books generated under law $i$, first within each eligible test path and then over paths. From Table~\ref{rates}, in percentage units,
+\begin{equation}
+ \begin{pmatrix}m_{FF}&m_{FR}\\m_{RF}&m_{RR}\end{pmatrix}
+ \simeq
+ \begin{pmatrix}54.29&37.81\\42.72&44.07\end{pmatrix}.
+\end{equation}
+Moving across a row changes the next draw. Moving down a column changes the sampled books. Inserting $m_{FR}$ into the diagonal contrast gives, in percentage points,
+\begin{align}
+ m_{RR}-m_{FF}
+ &= (m_{FR}-m_{FF})+(m_{RR}-m_{FR})\nonumber\\
+ &\simeq -16.48+6.26=-10.22 .
+\end{align}
+Inserting $m_{RF}$ instead gives approximately $-11.57+1.35=-10.22$. The two decompositions agree on the diagonal difference and allocate it differently. The interaction is the difference of the row contrasts, about $17.83$ points. These are differences of predicted probabilities. The observed $-10.12$ points also include sampling variation from the realized marks.
+
+For the proposed interpolation, let $Q$ have law $(1-t)F+tR$. Its mean remains two and its variance is $t$. Linearity of tail probabilities implies
+\begin{equation}
+ m_t(B)=m_F(B)+t\,\delta(B).
+\end{equation}
+Writing $\mu_t$ for the distribution of eligible books under this law gives the exact identity
+\begin{align}
+ \E_{\mu_t}m_t-\E_{\mu_0}m_F
+ &= t\,\E_{\mu_t}\delta \nonumber\\
+ &\quad +\E_{\mu_t}m_F-\E_{\mu_0}m_F .
+\end{align}
+The first term changes the next mark on the books generated at $t$. The other terms measure a shift in the books with the next mark held to $F$. Even the average coefficient of $t$ can change with the book distribution.
+
+\section{Depth information and predictive log loss}
+\label{app:bits}
+
+\subsection{What is held fixed}
+
+All probabilities here concern eligible pre-event books. Write $C=(b,a,r)$ and $D=D_b+D_a$. As both queues are positive, $D>0$. Adding and subtracting the equations defining $D$ and $r$ gives
+\begin{equation}
+ D_b=\tfrac12D(1+r),\qquad D_a=\tfrac12D(1-r).
+\end{equation}
+The code groups by $D_b/D=(1+r)/2$, a one-to-one reparametrization of $r$. Given $(C,D)$, Eq.~(\ref{kernel}) fixes the whole conditional law of $Y$. In particular, if two eligible books agree on $(C,D)$, deeper prices and maker identities cannot improve the one-step direction forecast. They can still matter for a forecast of the return magnitude or a later event.
+
+\subsection{An empirical state distribution and a fresh mark}
+
+Select an index $i$ uniformly from the $N$ eligible test events and keep its pre-event book. Independently draw a fresh mark from the size law used to generate the book, with the same uniform side and price laws. This defines the probability experiment in the upper block of Table~\ref{entropy}. For $p_i=(p_{i,-},p_{i,0},p_{i,+})$, set
+\begin{align}
+ H(p_i)&=-\sum_y p_{i,y}\log_2 p_{i,y},\nonumber\\
+ \mathcal I_c&=\{i:C_i=c\},\quad n_c=|\mathcal I_c|,\nonumber\\
+ \bar p_c&=\frac{1}{n_c}\sum_{i\in\mathcal I_c}p_i
+ \quad(n_c>0).
+\end{align}
+Given $C=c$, each member of $\mathcal I_c$ has probability $1/n_c$. Hence $\bar p_c$ is the conditional direction law. Since the probability of drawing that cell is $n_c/N$,
+\begin{align}
+ H(Y\mid C)&=\sum_c\frac{n_c}{N}H(\bar p_c),\nonumber\\
+ H(Y\mid C,D)&=\frac1N\sum_i H(p_i).
+\end{align}
+Subtracting yields Eq.~(\ref{info}). Replacing $C$ by $(b,a)$ gives the first row of Table~\ref{entropy}. For the $R$ paths, keeping both depths instead of the ratio reduces uncertainty by $1.36208678-1.34903721=0.01304957$ bit.
+
+We can also derive this information from the Kullback--Leibler divergence
+\begin{equation}
+ D_{\rm KL}(p\Vert q)=\sum_{y:p_y>0}p_y\log_2\frac{p_y}{q_y}.
+\end{equation}
+Within each cell the following identity holds,
+\begin{align}
+ &\sum_{i\in\mathcal I_c}\sum_y p_{i,y}\log_2\bar p_{c,y}\nonumber\\
+ &\qquad=n_c\sum_y\bar p_{c,y}\log_2\bar p_{c,y}.
+\end{align}
+A zero cell probability implies that every corresponding member probability is zero. With the entropy convention of Appendix~\ref{app:toy}, expansion of the logarithm now gives
+\begin{equation}
+ \widehat I_{\rm emp}=\frac1N\sum_i D_{\rm KL}(p_i\Vert\bar p_{C_i})\ge0 .
+ \label{app:kl}
+\end{equation}
+Equality requires all direction laws within each occupied cell to coincide. A singleton satisfies this automatically. This explains why even exact integration over the next mark leaves uncertainty about which states a longer simulation would visit.
+
+\subsection{How much of the score gap is information?}
+
+Keep the training paths fixed. Let $n_c^{\rm tr}$ count their eligible observations in cell $c$, and $p_c^*$ be Eq.~(\ref{kernel}) with both $G$ values set to $1/2$. The fitted forecast and the realized loss improvement for mark outcome $y_i$ are
+\begin{align}
+ q_c &=\frac{p_c^*+\sum_{k\in\mathcal I_c^{\rm tr}} p_k}{1+n_c^{\rm tr}},
+ \nonumber\\
+ g_i&=-\log_2 q_{C_i,y_i}+\log_2 p_{i,y_i}.
+\end{align}
+If the cell is absent in training, the forecast is exactly $p_c^*$. Since $c_a,c_b>0$ and the pseudo-observation leaves positive mass on zero moves, all classes have positive fitted probabilities. For a fresh outcome at the fixed book, $\E[g_i\mid B_i]=D_{\rm KL}(p_i\Vert q_{C_i})$.
+
+To decompose this expectation, split the logarithm of $p_{i,y}/q_{C_i,y}$ at $\bar p_{C_i,y}$. Average the first term by Eq.~(\ref{app:kl}) and group the second by $C$. For uniform event weights the result is
+\begin{align}
+ \frac1N\sum_i \E[g_i\mid B_i]
+ &=\widehat I_{\rm emp}\nonumber\\
+ &\quad+\sum_c\frac{n_c}{N}D_{\rm KL}(\bar p_c\Vert q_c).
+ \label{app:loss}
+\end{align}
+The second term quantifies the cost of using the fitted table in place of the empirical cell law. The lower block of Table~\ref{entropy} instead uses the realized outcomes and weights paths equally, giving $1.3755430-1.3506510=0.0248920$ bit for $R$. Its difference from $0.01304957$ cannot be identified with the second term alone. Finite outcome noise and the weighting change also enter.
+
+\section{Net volume and the absence of stationarity}
+\label{app:walk}
+
+Let $V^b_n,V^a_n$ denote all outstanding buy and sell lots. Let $f$ be total lots traded on the next submission. Every matched lot removes one lot from each side when the incoming order is included in the accounting. Thus
+\begin{align}
+ V^b_{n+1}&=V^b_n+Q\mathbf 1\{S=+1\}-f,\nonumber\\
+ V^a_{n+1}&=V^a_n+Q\mathbf 1\{S=-1\}-f.
+\end{align}
+Subtracting cancels $f$ and gives $L_{n+1}-L_n=SQ$. Summing gives Eq.~(\ref{inventory}). Symmetry and independence imply $\E[SQ]=0$ and $\E[(SQ)^2]=\E[Q^2]$. Cross terms vanish for different events. The second moments are $2^2=4$ under $F$ and $(1^2+3^2)/2=5$ under $R$.
+
+\subsection{A proof that does not assume finite variance}
+
+Variance growth from a fixed initial book alone does not rule out an invariant distribution with infinite variance. Suppose an invariant probability law for the book existed. Its projection onto $L$ would also be invariant. Write $\phi(u)=\E[\exp(iuL)]$ under this law. The next mark is independent of $L$, so invariance requires
+\begin{align}
+ \phi(u)&=\phi(u)\psi(u),\qquad \psi(u)=\E[\exp(iuSQ)],\nonumber\\
+ \psi_F(u)&=\cos(2u),\quad
+ \psi_R(u)=\tfrac12[\cos u+\cos(3u)] .
+\end{align}
+Both $\psi$ values are strictly below one for all sufficiently small nonzero $u$. The equation forces $\phi(u)=0$ there. Yet $\phi(0)=1$ and a characteristic function is continuous at zero, a contradiction. No moment assumption on the proposed invariant law is needed.
+
+\subsection{A different bound for the midpoint}
+
+When defined, both quotes lie in $[1,K]$. Let $\mathcal V_h$ denote the event that both required midpoints exist. For fixed $K$ and positive coverage,
+\begin{equation}
+ 0\le\frac{\E[(M_{n+h}-M_n)^2\mid\mathcal V_h]}{h}
+ \le\frac{(K-1)^2}{h}\longrightarrow0 .
+\end{equation}
+The full book can accumulate an unbounded imbalance while its midpoint stays bounded. This argument leaves open joint limits in which the grid expands as the horizon grows.
+
+\section{Endpoint swapping and uncertainty estimates}
+\label{app:control}
+
+\subsection{Why an independent endpoint can give a signal}
+
+Let $W_n=\sgn(D_b-D_a)$ and let $M'_{n+h}$ come from an independent path at the same event index. At a fixed $n,h$ condition on the starting midpoint and both endpoints existing. Define $F_{n+h}(x)$ to be the distribution function of that independent endpoint conditional on its existence. With $M_n=m$, the probabilities of a positive and negative difference are, respectively,
+\begin{align}
+ \Pr(M'_{n+h}>m)&=1-F_{n+h}(m),\nonumber\\
+ \Pr(M'_{n+h}<m)&=F_{n+h}(m^-).
+\end{align}
+The left limit excludes a tie, important on a tick grid. Subtracting and conditioning first on the original path yields the swapped counterpart of Eq.~(\ref{alignment}),
+\begin{align}
+ A^{\rm swap}_{n,h}
+ &=\E\big[W_n\{1-F_{n+h}(M_n)\nonumber\\
+ &\hspace{53pt}{}-F_{n+h}(M_n^-)\}\big].
+\end{align}
+The same validity condition applies to this expectation. Independence removes the original path from the future draw but leaves $M_n$ inside the comparison. For example, if $W_n=+1$ tends to occur at low $M_n$, a fresh endpoint can often exceed that starting price. An analogous contribution arises for $W_n=-1$ at high prices. The control can thus have a positive mean without predicting the independent endpoint.
+
+\subsection{From paths to an interval}
+
+The recorded pre-event states are numbered $0,\ldots,T-1$ with $T=20\,000$. At horizon $h$, each path contributes at most $T-h$ starting indices. Use the same valid indices for the original score and the swapped score, assigning zero to ties. Average their difference over valid starts within each path. Because each path supplies the other path's control, average the two differences within each disjoint pair before estimating uncertainty.
+
+For $J$ independent replicate statistics $d_k$ define
+\begin{align}
+ \bar d&=\frac1J\sum_{k=1}^J d_k,\qquad
+ s_d^2=\frac{\sum_{k=1}^J(d_k-\bar d)^2}{J-1},\nonumber\\
+ \mathrm{CI}_{95\%}&=\bar d\ \pm\ t_{0.975,J-1}\frac{s_d}{\sqrt J}.
+\end{align}
+For the 16 swap pairs under $R$ at $h=1024$, we obtain $\bar d=-0.0003290$ and $s_d=0.0069611$. The resulting margin is $2.131(0.0069611)/4\simeq0.00371$. These are pointwise intervals. The distinct horizons share data.
+
+The size-law comparison instead uses $J=32$ matched seeds. For each seed take the eligible move rate in $R$ minus its counterpart in $F$. With $\bar d=-0.10121085$ and $s_d=0.00377468$, the margin is $2.04s_d/\sqrt{32}=0.00136124$. Multiplication by 100 gives $-10.12\pm0.14$ percentage points. The trade-rate difference uses the same pairing and equals $100(0.02134721)=2.134721$ points. Rounding the individual percentages before subtraction can change the last digit.
+
+\section{The continuous uniform benchmark}
+\label{app:benchmark}
+
+For the continuous model with unit orders, Kelly and Yudovina \cite{kelly} establish the limiting marginals. We start with their balance equation and boundary conditions (Theorem 2.2 of the arXiv version) and derive the uniform-price endpoint of Corollary 2.3.
+
+Let $f_b(x)$ denote the limiting density of the best bid on $(\kappa,1-\kappa)$, and set $g(x)=x f_b(x)$. For uniform prices the balance equation and its conditions reduce to
+\begin{align}
+ -\frac{d}{dx}\big[(1-x)g'(x)\big]&=\frac{g(x)}{x},\nonumber\\
+ g(\kappa)=1,\quad g'(\kappa)&=0,\quad g(1-\kappa)=0 .
+ \label{app:ode}
+\end{align}
+The factor $x$ in $g$ is the probability that a uniform incoming sell reaches a bid at $x$. The upper endpoint follows from reflection of the buy and sell laws.
+
+One solution of the homogeneous equation is $g_1=x$. To find another, substitute $g=xv$ and cancel the terms proportional to $v$,
+\begin{equation}
+ x(1-x)v''+(2-3x)v'=0.
+\end{equation}
+Dividing by $x(1-x)v'$ for a nonconstant solution gives $(\ln|v'|)'=-2/x+1/(1-x)$. Thus $v'$ is proportional to $1/[x^2(1-x)]$. Integrate by using
+\begin{equation}
+ \frac{1}{x^2(1-x)}=\frac{1}{x^2}+\frac1x+\frac1{1-x}.
+\end{equation}
+Choosing the negative sign for the integration constant and absorbing the additive constant into $g_1$ gives the general solution
+\begin{equation}
+ g(x)=A\left[1+x\ln\frac{1-x}{x}\right]+Bx .
+\end{equation}
+Here $\ln$ is the natural logarithm. Differentiation gives $g-xg'=A/(1-x)$, so the lower boundary conditions fix $A=1-\kappa$. Setting $g'(\kappa)=0$ then gives
+\begin{equation}
+ B=1-(1-\kappa)\ln\frac{1-\kappa}{\kappa}.
+\end{equation}
+Substituting at the opposite endpoint yields $g(1-\kappa)=2(1-\kappa)B$. Hence $B=0$ and $\ln[(1-\kappa)/\kappa]=1/(1-\kappa)$. Put $w=\kappa/(1-\kappa)$. The last equation becomes
+\begin{align}
+ -\ln w&=1+w,\qquad we^w=e^{-1},\nonumber\\
+ \kappa&=\frac{w}{1+w}\simeq0.217812 .
+\end{align}
+Dividing $g$ by $x$ recovers the bid density. In this continuous model, independently submitted prices tie with probability zero. The finite grid and variable sizes used for Fig.~\ref{prices} change the assumptions of Eq.~(\ref{app:ode}), so the benchmark is not an imposed cutoff for those simulations.

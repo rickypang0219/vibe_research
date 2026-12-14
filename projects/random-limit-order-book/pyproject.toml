@@ -1,0 +1,35 @@
+[project]
+name = "random-order-book"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["polars", "pyarrow"]
+
+[dependency-groups]
+dev = [
+    "pyrefly",
+    "reportlab>=5.1.3",
+    "ruff",
+    "types-reportlab>=5.1.0.20261204",
+]
+
+[tool.ruff.lint]
+select = [
+  "E", "F", "W", "I",
+  "UP",
+  "ANN",
+  "TC",
+  "T20", "G",
+  "TID251",
+  "B", "BLE", "TRY",
+  "SIM", "C901", "ERA",
+  "PGH003", "RUF100",
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"pandas".msg = "Use polars + pyarrow instead of pandas."
+
+[tool.pyrefly]
+preset = "strict"
